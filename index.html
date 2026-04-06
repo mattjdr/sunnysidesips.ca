@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunnyside Sips – Drayton's Freshest Lemonade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --lemon:       #F9C31F;
+      --lemon-dark:  #C9990A;
+      --lemon-pale:  #FEF7DC;
+      --green:       #3D7A4A;
+      --green-dark:  #243F2B;
+      --green-light: #E8F3E0;
+      --cream:       #FFFEF5;
+      --text:        #1C1C1C;
+      --muted:       #666;
+      --border:      rgba(61,122,74,0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,254,245,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5vw;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+    }
+    .nav-logo img {
+      height: 52px;
+      display: block;
+    }
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none; color: var(--green); font-weight: 500;
+      font-size: 0.95rem; letter-spacing: 0.02em;
+      position: relative; padding-bottom: 2px;
+      transition: color 0.2s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px; background: var(--lemon-dark);
+      transition: width 0.25s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      background: var(--lemon) !important;
+      color: var(--green-dark) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      border: 2px solid var(--lemon-dark) !important;
+      font-weight: 700 !important;
+    }
+    .nav-cta::after { display: none !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 90vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 4rem;
+      padding: 6rem 5vw 5rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 80% 40%, rgba(249,195,31,0.18) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 60% at 10% 80%, rgba(61,122,74,0.10) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-text { position: relative; z-index: 2; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--green-light); color: var(--green);
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.35rem 1rem; border-radius: 40px;
+      border: 1px solid rgba(61,122,74,0.2);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      font-weight: 600; line-height: 1.1;
+      color: var(--green-dark);
+      margin-bottom: 1.25rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    .hero h1 em { font-style: italic; color: var(--green); }
+    .hero-sub {
+      font-size: 1.1rem; color: var(--muted); max-width: 420px;
+      margin-bottom: 2rem; line-height: 1.7;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .hero-actions {
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--lemon); color: var(--green-dark);
+      font-weight: 700; font-size: 1rem;
+      padding: 0.85rem 1.8rem; border-radius: 50px;
+      border: 2px solid var(--lemon-dark);
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(201,153,10,0.25);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(201,153,10,0.35);
+    }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      color: var(--green); font-weight: 500; text-decoration: none;
+      font-size: 0.95rem; border-bottom: 2px solid var(--lemon);
+      padding-bottom: 2px; transition: color 0.2s;
+    }
+    .btn-secondary:hover { color: var(--green-dark); }
+    .hero-info {
+      display: flex; gap: 1.5rem; margin-top: 2.5rem; flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+    .info-chip {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.85rem; color: var(--muted);
+    }
+    .info-chip .icon {
+      font-size: 1rem;
+      background: var(--lemon-pale); border-radius: 50%;
+      width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(249,195,31,0.4);
+    }
+    .hero-visual {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: center;
+      animation: fadeIn 0.8s 0.2s ease both;
+    }
+    .hero-visual-wrap {
+      position: relative;
+      background: var(--lemon-pale);
+      border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%;
+      width: min(420px, 90%); aspect-ratio: 1;
+      display: flex; align-items: center; justify-content: center;
+      border: 3px solid rgba(249,195,31,0.35);
+    }
+    .hero-visual-wrap::before {
+      content: '';
+      position: absolute; inset: -12px;
+      border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%;
+      border: 2px dashed rgba(61,122,74,0.2);
+    }
+    .hero-visual img {
+      width: 72%;
+      animation: floatLogo 4s ease-in-out infinite;
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+
+    /* ── TAGLINE STRIP ── */
+    .tagline-strip {
+      background: var(--green-dark);
+      padding: 1.1rem 0;
+      overflow: hidden;
+    }
+    .tagline-scroll {
+      display: flex; gap: 3rem; width: max-content;
+      animation: marquee 20s linear infinite;
+      color: var(--lemon);
+      font-family: 'Fraunces', serif;
+      font-size: 1rem; font-style: italic;
+      letter-spacing: 0.04em;
+    }
+    .tagline-scroll span { white-space: nowrap; }
+    .tagline-scroll .dot { color: rgba(249,195,31,0.4); }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 5rem 5vw; }
+    .section-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--green);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 600; color: var(--green-dark);
+      line-height: 1.2; margin-bottom: 1rem;
+    }
+    .section-sub {
+      color: var(--muted); font-size: 1rem;
+      max-width: 500px; line-height: 1.7;
+    }
+
+    /* ── MENU ── */
+    .menu { background: white; }
+    .menu-header { text-align: center; margin-bottom: 3rem; }
+    .menu-header .section-sub { margin: 0 auto; }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem; max-width: 900px; margin: 0 auto;
+    }
+    .menu-card {
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      border-radius: 20px; padding: 2rem 1.5rem;
+      text-align: center; position: relative; overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(61,122,74,0.12);
+    }
+    .menu-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--lemon), var(--lemon-dark));
+    }
+    .menu-emoji { font-size: 2.8rem; margin-bottom: 1rem; display: block; }
+    .menu-name {
+      font-weight: 700; font-size: 1.05rem;
+      color: var(--green-dark); margin-bottom: 0.3rem;
+    }
+    .menu-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+    .menu-tag {
+      display: inline-block; margin-top: 0.8rem;
+      background: var(--lemon-pale); color: var(--green);
+      font-size: 0.75rem; font-weight: 600;
+      padding: 0.25rem 0.8rem; border-radius: 20px;
+      border: 1px solid rgba(249,195,31,0.4);
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+      background: var(--green-light);
+    }
+    .about-visual {
+      background: var(--green-dark); border-radius: 28px;
+      padding: 3rem; display: flex; flex-direction: column;
+      align-items: center; gap: 1.5rem;
+      box-shadow: 0 20px 60px rgba(36,63,43,0.25);
+    }
+    .about-visual img { width: 180px; }
+    .about-visual p {
+      color: rgba(255,255,255,0.7); font-style: italic;
+      text-align: center; font-family: 'Fraunces', serif; font-size: 1.05rem;
+    }
+    .about-stat-row { display: flex; gap: 1.5rem; margin-top: 0.5rem; }
+    .about-stat { text-align: center; }
+    .about-stat strong {
+      display: block; font-size: 1.8rem; font-weight: 700;
+      color: var(--lemon); line-height: 1;
+    }
+    .about-stat span { font-size: 0.8rem; color: rgba(255,255,255,0.55); }
+    .about-text .section-title { margin-bottom: 1.25rem; }
+    .about-text p { color: var(--muted); line-height: 1.75; margin-bottom: 1rem; }
+
+    /* ── FIND US ── */
+    .find { background: white; }
+    .find-inner {
+      max-width: 900px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: start;
+    }
+    .find-details {
+      display: flex; flex-direction: column; gap: 1.25rem; margin-top: 1.5rem;
+    }
+    .find-row {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1.25rem; background: var(--lemon-pale);
+      border-radius: 14px; border: 1px solid rgba(249,195,31,0.3);
+    }
+    .find-row .icon-wrap {
+      font-size: 1.3rem;
+      background: var(--lemon); border-radius: 10px;
+      width: 44px; height: 44px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid var(--lemon-dark);
+    }
+    .find-row strong {
+      display: block; font-weight: 600;
+      font-size: 0.9rem; color: var(--green-dark); margin-bottom: 0.15rem;
+    }
+    .find-row p { font-size: 0.88rem; color: var(--muted); }
+    .find-map {
+      border-radius: 20px; overflow: hidden;
+      border: 2px solid var(--border);
+      height: 280px; background: var(--green-light);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    .find-map-pin { font-size: 3rem; }
+    .find-map p {
+      color: var(--green); font-weight: 500;
+      font-size: 0.9rem; text-align: center; line-height: 1.6;
+    }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: var(--green-dark);
+      padding: 5rem 5vw;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 80% at 50% 50%, rgba(249,195,31,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-banner .section-label {
+      color: rgba(249,195,31,0.6);
+      display: block; margin-bottom: 0.75rem;
+    }
+    .cta-banner h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: white; margin-bottom: 1rem; line-height: 1.2;
+    }
+    .cta-banner h2 em { color: var(--lemon); font-style: italic; }
+    .cta-banner p {
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 2rem; font-size: 1rem;
+    }
+    .cta-banner .btn-primary { font-size: 1.05rem; padding: 1rem 2.2rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111A13;
+      padding: 2rem 5vw;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    footer img { height: 36px; opacity: 0.85; }
+    footer p { color: rgba(255,255,255,0.35); font-size: 0.82rem; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 4rem 5vw 3rem;
+        gap: 2.5rem;
+      }
+      .hero-visual { order: -1; }
+      .hero-visual-wrap { width: 260px; }
+      .about { grid-template-columns: 1fr; gap: 2.5rem; }
+      .find-inner { grid-template-columns: 1fr; gap: 2rem; }
+      footer { flex-direction: column; align-items: flex-start; }
+      .nav-links { gap: 1rem; }
+    }
+    @media (max-width: 480px) {
+      .nav-links .nav-cta { display: none; }
+      .hero-info { flex-direction: column; gap: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      <!-- LOGO: place your logo file in the same folder as this file, named "logo.png" -->
+      <img src="logo.png" alt="Sunnyside Sips" />
+    </div>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#find-us">Find Us</a></li>
+      <li><a href="#find-us" class="nav-cta">Come visit! ☀️</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-badge">☀️ Open every Saturday this summer</div>
+      <h1>Drayton's freshest<br><em>lemonade stand</em></h1>
+      <p class="hero-sub">
+        Fresh-squeezed lemonade and homemade baked treats, run by kids with heart.
+        Find us just north of Drayton every Saturday while supplies last!
+      </p>
+      <div class="hero-actions">
+        <a href="#find-us" class="btn-primary">Find us this Saturday →</a>
+        <a href="#menu" class="btn-secondary">See the menu ↓</a>
+      </div>
+      <div class="hero-info">
+        <div class="info-chip">
+          <span class="icon">📍</span> North Drayton, ON
+        </div>
+        <div class="info-chip">
+          <span class="icon">🕙</span> 10am 'til sold out
+        </div>
+        <div class="info-chip">
+          <span class="icon">📅</span> Every Saturday
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-visual-wrap">
+        <!-- LOGO: same file reference as nav -->
+        <img src="logo.png" alt="Sunnyside Sips Logo" />
+      </div>
+    </div>
+  </section>
+
+  <!-- TAGLINE STRIP -->
+  <div class="tagline-strip">
+    <div class="tagline-scroll">
+      <span>Fresh-squeezed lemonade</span><span class="dot"> ✦ </span>
+      <span>Homemade baked treats</span><span class="dot"> ✦ </span>
+      <span>Kids running the show</span><span class="dot"> ✦ </span>
+      <span>Every Saturday in Drayton</span><span class="dot"> ✦ </span>
+      <span>Fresh-squeezed lemonade</span><span class="dot"> ✦ </span>
+      <span>Homemade baked treats</span><span class="dot"> ✦ </span>
+      <span>Kids running the show</span><span class="dot"> ✦ </span>
+      <span>Every Saturday in Drayton</span><span class="dot"> ✦ </span>
+    </div>
+  </div>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <div class="menu-header">
+      <p class="section-label">What we're serving</p>
+      <h2 class="section-title">On the stand this Saturday</h2>
+      <p class="section-sub">Everything is made fresh. We squeeze every lemon ourselves and bake our treats from scratch.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <span class="menu-emoji">🍋</span>
+        <div class="menu-name">Classic Lemonade</div>
+        <p class="menu-desc">Hand-squeezed fresh lemons, just the right amount of sweet. Cold and refreshing.</p>
+        <span class="menu-tag">Fresh squeezed</span>
+      </div>
+      <div class="menu-card">
+        <span class="menu-emoji">🧁</span>
+        <div class="menu-name">Homemade Baked Treats</div>
+        <p class="menu-desc">Something fresh from the oven each week. Check our Facebook for what's coming!</p>
+        <span class="menu-tag">Changes weekly</span>
+      </div>
+      <div class="menu-card">
+        <span class="menu-emoji">☀️</span>
+        <div class="menu-name">Good Vibes</div>
+        <p class="menu-desc">A smile, a wave, and the best little stand in Wellington County.</p>
+        <span class="menu-tag">Always free</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-visual">
+      <!-- LOGO: same file reference as nav -->
+      <img src="logo.png" alt="Sunnyside Sips" />
+      <p>"Made with love, served with sunshine."</p>
+      <div class="about-stat-row">
+        <div class="about-stat">
+          <strong>100%</strong><span>Fresh squeezed</span>
+        </div>
+        <div class="about-stat">
+          <strong>Every</strong><span>Saturday</span>
+        </div>
+        <div class="about-stat">
+          <strong>Drayton</strong><span>Ontario</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-text">
+      <p class="section-label">Our story</p>
+      <h2 class="section-title">Kids with a big idea</h2>
+      <p>We're a kids-run lemonade stand just north of Drayton, Ontario — and we take our lemonade seriously. Every cup is made from real lemons, squeezed fresh right at the stand.</p>
+      <p>We started Sunnyside Sips because we love our community and wanted to bring something fun and delicious to the neighbourhood. We bake our own treats, we run the stand ourselves, and we can't wait to see you every Saturday this summer.</p>
+      <p>Come find us just north of town. We'll be the ones with the yellow umbrellas and the big smiles. 🍋</p>
+    </div>
+  </section>
+
+  <!-- FIND US -->
+  <section class="find" id="find-us">
+    <div class="find-inner">
+      <div>
+        <p class="section-label">Come find us</p>
+        <h2 class="section-title">We'll be out there every Saturday</h2>
+        <div class="find-details">
+          <div class="find-row">
+            <div class="icon-wrap">📍</div>
+            <div>
+              <strong>Location</strong>
+              <p>Just north of Drayton, Ontario — on the main road near the cemetery. Look for the yellow stand!</p>
+            </div>
+          </div>
+          <div class="find-row">
+            <div class="icon-wrap">🕙</div>
+            <div>
+              <strong>Hours</strong>
+              <p>Every Saturday starting at 10am. We stay until we sell out — so come early!</p>
+            </div>
+          </div>
+          <div class="find-row">
+            <div class="icon-wrap">📱</div>
+            <div>
+              <strong>Stay in the loop</strong>
+              <p>Follow us on Facebook — we post each week what we're baking and any updates.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="find-map">
+          <div class="find-map-pin">📍</div>
+          <p>North end of Drayton, ON<br><strong>Near the cemetery on the main road</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <span class="section-label">Don't miss out</span>
+    <h2>This Saturday.<br>North Drayton. <em>Fresh lemonade.</em></h2>
+    <p>Bring the family, bring the neighbours. We'll see you there! 🍋</p>
+    <a href="#find-us" class="btn-primary">Get directions →</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <!-- LOGO: same file reference as nav -->
+    <img src="logo.png" alt="Sunnyside Sips" />
+    <p>© 2025 Sunnyside Sips · Drayton, Ontario · Run by kids, loved by neighbours</p>
+  </footer>
+
+</body>
+</html>
